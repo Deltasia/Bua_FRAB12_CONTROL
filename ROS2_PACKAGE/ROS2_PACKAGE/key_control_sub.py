@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+import rclpy
+from rclpy.node import node
+from geometry_msgs.msg import Twist
+from gpiozero import PWMOutputDevice
+
+# อาจจะยังน้า
+
+class KeyConSub(Node):
+    def __init__(self):
+        super().__init__('key_con_sub')
+        self.subscription = self.create_subscription(
+            Twist,
+            'cmd_move',
+            self.listener_callback,
+            10
+        )
+        self.subscription
+
+        # self.motor_left = PWMOutputDevice(17)
+        # self.motor_right = PWMOutputDevice(18)
+
+        self.motor_left = MotorWithEncoder(pwm_pin=17, enc_a=5, enc_b=6, name="left")
+        self.motor_right = MotorWithEncoder(pwm_pin=18, enc_a=13, enc_b=19, name="right")
+
+    def listener_callback(self, msg: Twist):
+        v = msg.linear.x
+        w = msg.angular.z
+
+        v_left  = v - w
+        v_right = v + w
+
+        v_left  = max(min(v_left,  1.0), -1.0)
+        v_right = max(min(v_right, 1.0), -1.0)
+
+        # self.motor_left.value  = abs(v_left)
+        # self.motor_right.value = abs(v_right)
+        # self.get_logger().info(f"Motor L={v_left:.2f}, R={v_right:.2f}")
+
+        self.motor_left.set_target(int(v_left * 1000))
+        self.motor_right.set_target(int(v_right * 1000))
+
+        self.get_logger().info(f"Target L={v_left:.2f}, R={v_right:.2f}")
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = KeyConSub()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+if _name_ == '_main_':
+    main()

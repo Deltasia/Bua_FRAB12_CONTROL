@@ -23,6 +23,8 @@ setup(
     #         # "test_node = ROS2_PACKAGE.try_node:main"
     #     ],
     # },
+
+    # แก้ไขตรงนี้
     entry_points={
     'console_scripts': [
         'KeyboardControl = ROS2_PACKAGE.keyboard_control:main',

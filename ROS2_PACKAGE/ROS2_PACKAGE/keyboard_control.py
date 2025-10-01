@@ -27,6 +27,16 @@ class KeyboardControl(Node):
             while rclpy.ok():
                 key = self.get_key()
 
+                # ----------------
+                if key == 'e':
+                    self.mode = "auto"
+                    msg = String()
+                    msg.data = "auto"
+                    self.mode_pub.publish(msg)
+                    self.get_logger().info("Switched to AUTO mode")
+                    continue
+                # ----------------
+
                 self.twist.linear.x = 0.0
                 self.twist.angular.z = 0.0
                 action = "Stop"

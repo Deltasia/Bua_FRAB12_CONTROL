@@ -1,6 +1,8 @@
 import time
 from gpiozero import RotaryEncoder
 
+# --------------ดูก่อน----------------
+
 class EncoderReader:
     def __init__(self, enc_a, enc_b, steps_per_rev=20, name="encoder"):
         self.encoder = RotaryEncoder(a=enc_a, b=enc_b, max_steps=0)

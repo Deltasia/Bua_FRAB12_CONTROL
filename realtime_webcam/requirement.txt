@@ -1,0 +1,8 @@
+flask==2.3.2
+flask-socketio==5.3.4
+eventlet==0.33.0
+opencv-python>=4.8.0
+numpy==1.26.0
+pillow==10.0.0
+ultralytics
+torch

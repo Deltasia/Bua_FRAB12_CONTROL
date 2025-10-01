@@ -18,4 +18,7 @@
   <export>
     <build_type>ament_python</build_type>
   </export>
+  
+  <exec_depend>opencv-python</exec_depend>
+  <exec_depend>ultralytics</exec_depend>
 </package>

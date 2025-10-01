@@ -5,6 +5,8 @@ from geometry_msgs.msg import Twist
 from gpiozero import PWMOutputDevice
 from .encoder import EncoderReader
 
+# -------------ดูก่อน----------------
+
 class MotorNode(Node):
     def __init__(self, pwm_pin, enc_a, enc_b):
         super().__init__('motor_node')

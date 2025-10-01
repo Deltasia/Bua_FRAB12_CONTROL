@@ -1,0 +1,44 @@
+<!-- <!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>YOLO Realtime Webcam</title>
+  <style>
+    body { font-family: Arial, sans-serif; display:flex; gap:20px; padding:20px; }
+    video, img { width: 640px; height: 480px; background: #222; }
+    #controls { display:flex; flex-direction:column; gap:8px; }
+  </style>
+</head>
+<body>
+  <div>
+    <h3>Local webcam (sending frames)</h3>
+    <video id="video" autoplay playsinline></video>
+    <div>FPS send: <span id="sendFps">-</span></div>
+  </div>
+
+  <div id="controls">
+    <h3>Server annotated</h3>
+    <img id="annotated" alt="annotated frame" />
+    <div>Server FPS: <span id="serverFps">-</span></div>
+    <label>Confidence threshold: <input type="range" id="conf" min="0.1" max="0.9" step="0.05" value="0.25"></label>
+    <button id="startBtn">Start</button>
+    <button id="stopBtn">Stop</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"
+    integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+   <script src="/static/main.js"></script> -->
+<!-- </body>
+</html>  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Realtime YOLO Webcam</title>
+</head>
+<body>
+    <h1>Realtime YOLO Object Detection</h1>
+    <img src="{{ url_for('video') }}" width="640" height="480">
+</body>
+</html>

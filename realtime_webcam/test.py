@@ -1,5 +1,7 @@
 import cv2
 
+# ขอพุชหน่อย
+
 cap = cv2.VideoCapture(1, cv2.CAP_DSHOW)
 ret, frame = cap.read()
 print("ret=", ret)

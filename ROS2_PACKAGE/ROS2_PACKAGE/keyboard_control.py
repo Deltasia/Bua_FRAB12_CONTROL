@@ -5,6 +5,8 @@ from geometry_msgs.msg import Twist
 import sys, select, termios, tty
 import time
 
+# ขอพุชหน่อย
+
 class KeyboardControl(Node):
     def __init__(self):
         super().__init__("KeyboardControl")

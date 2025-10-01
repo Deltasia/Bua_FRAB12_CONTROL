@@ -6,6 +6,8 @@ import math
 from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 
+# ขอพุชหน่อย
+
 
 def get_camera_safe(preferred_index=1, fallback_index=0, width=640, height=480):
     backends = [cv2.CAP_DSHOW, cv2.CAP_MSMF, cv2.CAP_VFW]

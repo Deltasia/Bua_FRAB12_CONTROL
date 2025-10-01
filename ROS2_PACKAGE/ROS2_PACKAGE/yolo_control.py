@@ -4,7 +4,7 @@ from std_msgs.msg import Float32MultiArray
 import cv2
 from ultralytics import YOLO
 import math
-
+# ขอพุชหน่อย
 # -------มึนโว้ย--------------
 
 class YoloNode(Node):
@@ -37,7 +37,7 @@ class YoloNode(Node):
             raise RuntimeError("ไม่สามารถเปิดกล้องได้ทั้ง preferred และ fallback index")
         self.cap = get_camera_safe(preferred_index=1, fallback_index=0, width=640, height=480)
         # ---------กันกล้องเอ๋อ---------
-        
+
         self.timer = self.create_timer(0.1, self.detect_callback)  # 10 Hz
 
         self.KNOWN_WIDTH = 2.0

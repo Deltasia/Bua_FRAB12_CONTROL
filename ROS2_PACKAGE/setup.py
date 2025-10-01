@@ -24,6 +24,7 @@ setup(
     #     ],
     # },
 
+    # ขอพุชหน่อย
     # แก้ไขตรงนี้
     entry_points={
     'console_scripts': [

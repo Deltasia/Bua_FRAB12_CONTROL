@@ -1,5 +1,6 @@
 import time
 from gpiozero import RotaryEncoder
+# ขอพุชหน่อย
 
 # --------------ดูก่อน----------------
 
